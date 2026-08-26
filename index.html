@@ -20,26 +20,58 @@
     </head>
 
     <body>
-        
-        <div id="header">
-            <img src="dice-images/diceFilled/d20-filled.png" alt="d20" class="dice" id="dice1" data-type="d20">
-            <img src="dice-images/diceFilled/d12-filled.png" alt="d12" class="dice" id="dice2" data-type="d12">
-            <img src="dice-images/diceFilled/d8-filled.png" alt="d8" class="dice" id="dice3" data-type="d8">
-            <img src="dice-images/diceFilled/d6-filled.png" alt="d6" class="dice" id="dice4" data-type="d6">
-            <img src="dice-images/diceFilled/d4-filled.png" alt="d4" class="dice" id="dice5" data-type="d4">
-        </div>
 
+        <!-- Main Section -->
         <section id="mainBody">
-            <img src="" alt="dice" id="enabledDice" class="dice" height="200" width="200">
-            <h1 id="diceRolled">--</h1>
+
+            <!-- Active Dice & Counter -->
+             <div class="diceContainer">
+                <img class="dice" src="./dice-images/diceFilled/d20-filled.png" alt="dice" id="enabledDice" height="200" width="200">
+                <h1 id="diceRolled">--</h1>
+             </div>
+
+            <!-- Dice Selection Panel -->
+            <div id="diceOptions">
+                <img src="dice-images/diceFilled/d20-filled.png" alt="d20" class="dice" id="dice1" data-type="d20">
+                <img src="dice-images/diceFilled/d12-filled.png" alt="d12" class="dice" id="dice2" data-type="d12">
+                <img src="dice-images/diceFilled/d8-filled.png" alt="d8" class="dice" id="dice3" data-type="d8">
+                <img src="dice-images/diceFilled/d6-filled.png" alt="d6" class="dice" id="dice4" data-type="d6">
+                <img src="dice-images/diceFilled/d4-filled.png" alt="d4" class="dice" id="dice5" data-type="d4">
+            </div>
+
+
         </section>
 
-        <section id="footer">
-            <h2 id="modifierText">Modifiers</h2>
+
+        <!-- Modifier Section -->
+        <section id="modifierContainer">
+            
+            <!-- Modifier Title Area -->
+            <div id="modifierTitle">
+                <h2 id="modifierText">Modifiers:</h2>
+                <h2 id="modifierText modifierType"> Simple</h2>
+            </div>
 
             <hr>
 
-            <div id="buttonModifiers">
+            <!-- Modifier Panel -->
+
+            <!-- Basic -->
+            <div id="modifierBasic">
+                <div class="basicButton negButton">
+
+                </div>
+
+                <div class="basicButton posButton">
+
+                </div>
+
+            </div>
+
+
+            <!-- Exact/Advanced -->
+            </div id="modifierExact">
+                <div id="buttonModifiers">
                 <button id="plus1" class="button">+1</button>
                 <button id="plus2" class="button">+2</button>
                 <button id="plus3" class="button">+3</button>
@@ -51,6 +83,7 @@
                 <button id="plus9" class="button">+9</button>
                 <button id="plus10" class="button">+10</button> 
             </div>
+
 
         </section>
 
