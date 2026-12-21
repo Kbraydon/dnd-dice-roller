@@ -5,7 +5,8 @@
 import { Dice } from "./shapes/Dice.js";
 
 
-// list of dice (D2-D100)
+
+// Initialize list of dice: D2, 4, 6, 8, 10, 12, 20, 100 
 const dice: Dice[] = [
     new Dice(2),
     new Dice(4),
@@ -17,9 +18,51 @@ const dice: Dice[] = [
     new Dice(100)
 ];
 
+//------------------------------------//
+//------- Interface Container --------//
+//-----------------------------------//
+
+const leftbtn = document.getElementById("leftbtn");
+const rightbtn = document.getElementById("rightbtn");
+
+leftbtn?.addEventListener("click", () => {
+    if(currentRoll >= 0) {
+        currentRoll -= 1;
+    }
+    updateCurrentRoll();
+});
+
+rightbtn?.addEventListener("click", () => {
+    currentRoll += 1;
+    updateCurrentRoll();
+});
+
+
+
+//--------------------------------//
+//-------- Rolls Container -------//
+//--------------------------------//
+
+// Initialize dice rolls made
+var diceRolled: number[] = [];
+
+var currentRoll: number = 0;
+var currentDice: Dice | null = null;
+
+// HTML element initialization
+const rollContainer = document.querySelector(".rollContainer");
+const rollElement = document.createElement("h1");
+rollElement.className = "dice-result";
+updateCurrentRoll();
+rollContainer?.appendChild(rollElement);
+
+
+//--------------------------------//
+//--------- Dice Container -------//
+//--------------------------------//
+
 // Initialize reference to diceContainer from HTML
 const diceContainer = document.querySelector(".diceContainer");
-
 // Create all dice for diceContainer & dice input listener
 dice.forEach((die: Dice) => {
     // creates dice within html
@@ -27,9 +70,33 @@ dice.forEach((die: Dice) => {
 
     // Dice input listener
     dieElement.addEventListener("click", () => {
-        console.log(die.roll());
+
+        // update dice if its a different one & clear rolled list
+        if(currentDice != die) {
+            diceRolled = [];
+            currentDice = die;
+        }
+
+        var roll = die.roll();
+
+        // Add to diceRolled list
+        diceRolled.push(roll);
+
+        // Update current roll to new roll value
+        currentRoll = roll;
+        updateCurrentRoll();
+
+        // TESTING
+        console.log(roll);
+        console.log(diceRolled);
+        console.log(currentDice.name);
     });
 
     // add all dice to diceContainer
     diceContainer?.appendChild(dieElement);
 });
+
+
+function updateCurrentRoll() {
+    rollElement.innerText = `${currentRoll}`;
+}
