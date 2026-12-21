@@ -1,0 +1,79 @@
+/*
+Colour Palette
+    - Main Colour: #0C0C0C
+    - Accent Colour: #282828
+    - Icon Colour: #FFFFFF
+*/
+
+html {
+    font-family: "Zain", sans-serif;
+    color: #282828;
+    background-color: #0C0C0C;
+}
+
+/* Root container */
+#mainBody {
+  position: relative;
+  width: 100%;
+
+  display: flex;
+  justify-content: center;
+
+}
+
+/* Dice Container at bottom */
+.diceContainer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+
+    background-color: #282828;
+    height: 25%;
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+
+    place-items: center;
+}
+
+.diceWrapper {
+    display: grid;
+    position: relative;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.dice {
+    width: clamp(50px, 12vw, 120px);
+    height: auto;
+}
+
+.diceNumber {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    font-size: 1rem;
+    font-weight: bold;
+    color: #282828;
+
+    pointer-events: none;
+}
+
+/* dice number center fix for */
+#num-4, #num-12 {
+    transform: translate(-50%, -35%);
+}
+
+#num-100, #num-20, #num-8 {
+    transform: translate(-50%, -45%);
+}
+
+
